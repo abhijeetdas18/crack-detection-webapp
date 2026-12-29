@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>CrackVision | Surface Inspection</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">CV</span>
+      <span>Crack<span class="brand-light">Vision</span></span>
+    </a>
+    <span class="top-status"><span class="status-dot"></span> AI inspection workspace</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow"><span></span> DEEP LEARNING · IMAGE CLASSIFICATION</div>
+      <h1>See the damage.<br /><span>Detect the crack.</span></h1>
+      <p class="hero-copy">Upload a surface image and let your trained neural network check for visible cracks in seconds.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="panel upload-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">01 / INPUT</p>
+            <h2>Upload an image</h2>
+          </div>
+          <span class="file-limit">MAX 10 MB</span>
+        </div>
+
+        <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Choose or drop an image">
+          <input id="fileInput" type="file" accept="image/*" hidden />
+          <div id="uploadPrompt" class="upload-prompt">
+            <div class="upload-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16.5v2A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-2"/></svg>
+            </div>
+            <h3>Drop your image here</h3>
+            <p>or <button id="browseButton" class="text-button" type="button">browse files</button></p>
+            <span class="supported">JPG, PNG, WEBP supported</span>
+          </div>
+          <div id="previewWrap" class="preview-wrap hidden">
+            <img id="imagePreview" alt="Selected surface preview" />
+            <div class="preview-meta">
+              <span id="fileName">image.jpg</span>
+              <button id="removeButton" type="button" class="remove-button">Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="model-row">
+          <label for="modelSelect">Prediction model</label>
+          <select id="modelSelect">
+            <option value="custom_cnn">Custom CNN</option>
+            <option value="mobilenetv2">MobileNetV2</option>
+          </select>
+        </div>
+
+        <button id="analyzeButton" class="analyze-button" type="button" disabled>
+          <span id="buttonText">Analyze image</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+        <p class="privacy-note">Images are processed by your local backend and are not stored by this app.</p>
+        <p id="errorMessage" class="error-message hidden" role="alert"></p>
+      </div>
+
+      <div class="panel result-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">02 / ANALYSIS</p>
+            <h2>Detection result</h2>
+          </div>
+          <span class="live-tag">LIVE RESULT</span>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <div class="scan-illustration">
+            <div class="scan-corner corner-tl"></div><div class="scan-corner corner-tr"></div>
+            <div class="scan-corner corner-bl"></div><div class="scan-corner corner-br"></div>
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M50 13 43 34l12 8-16 18 13 7-5 20" />
+              <path d="M25 50h50M50 25v50" class="crosshair"/>
+            </svg>
+          </div>
+          <h3>Waiting for an image</h3>
+          <p>Your prediction and confidence scores will appear here.</p>
+        </div>
+
+        <div id="loadingState" class="loading-state hidden">
+          <div class="loader"></div>
+          <h3>Analyzing surface...</h3>
+          <p>Running image through your selected model.</p>
+        </div>
+
+        <div id="resultState" class="result-state hidden">
+          <div id="resultIcon" class="result-icon"></div>
+          <p class="result-label">MODEL PREDICTION</p>
+          <h3 id="predictionText">Crack detected</h3>
+          <div class="confidence-head">
+            <span>Confidence</span>
+            <strong id="confidenceText">0%</strong>
+          </div>
+          <div class="progress-track"><div id="confidenceBar" class="progress-fill"></div></div>
+          <div class="probability-list">
+            <div class="probability-row">
+              <span>No Crack</span><strong id="noCrackProbability">0%</strong>
+            </div>
+            <div class="probability-row">
+              <span>Crack</span><strong id="crackProbability">0%</strong>
+            </div>
+          </div>
+          <div class="result-foot">
+            <span>Model used</span><strong id="modelUsed">Custom CNN</strong>
+          </div>
+          <button id="resetButton" class="reset-button" type="button">Analyze another image</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-strip">
+      <div><span class="info-number">01</span><span><strong>Upload</strong><small>Choose a surface image</small></span></div>
+      <div><span class="info-number">02</span><span><strong>Analyze</strong><small>Run your trained model</small></span></div>
+      <div><span class="info-number">03</span><span><strong>Review</strong><small>See class and confidence</small></span></div>
+    </section>
+
+    <footer>
+      <span>CrackVision · Deep Learning Project</span>
+      <span>Built with FastAPI & TensorFlow</span>
+    </footer>
+  </main>
+  <script src="/static/script.js"></script>
+</body>
+</html>
